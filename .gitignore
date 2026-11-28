@@ -1,0 +1,28 @@
+# Настройки IntelliJ IDEA (правило Г5)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Артефакты сборки и бинарные файлы (правила Г2, Г4)
+target/
+build/
+kotlin/
+*.class
+*.jar
+*.war
+*.exe
+*.bin
+
+# Архивы (правило Г1)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Служебные файлы Python, если будете использовать (правило Г3)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
