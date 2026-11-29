@@ -3,6 +3,8 @@ import java.io.File
 /** Константы аргументов командной строки. */
 private object CliConfig {
     const val MIN_ARGS_COUNT = 2
+    const val INPUT_ARG_INDEX = 0
+    const val OUTPUT_ARG_INDEX = 1
     const val TEST_FLAG = "--test"
 }
 
@@ -16,14 +18,27 @@ fun main(args: Array<String>) {
         "Использование: assembler <исходный_файл> <выходной_файл> [--test]"
     }
 
-    val inputFile = File(args[0])
-    require(inputFile.exists()) { "Файл не найден: ${args[0]}" }
+    val inputFile = File(args[CliConfig.INPUT_ARG_INDEX])
+    val outputFile = File(args[CliConfig.OUTPUT_ARG_INDEX])
+    require(inputFile.exists()) { "Файл не найден: ${inputFile.path}" }
 
-    val isTestMode = args.contains(CliConfig.TEST_FLAG)
-    val assembler = Assembler()
-    val instructions = assembler.parseProgram(inputFile.readLines())
+    val instructions = Assembler().parseProgram(inputFile.readLines())
+    val encoder = MachineCodeEncoder()
+    val binaryData = encoder.encodeProgram(instructions)
 
-    if (isTestMode) {
-        instructions.forEach { println(it.toTestString()) }
+    outputFile.writeBytes(binaryData)
+    println("Ассемблировано команд: ${instructions.size}")
+
+    if (args.contains(CliConfig.TEST_FLAG)) {
+        printTestBytes(instructions, encoder)
+    }
+}
+
+/** Выводит байтовое представление каждой команды в формате спецификации. */
+private fun printTestBytes(instructions: List<Instruction>, encoder: MachineCodeEncoder) {
+    for (instruction in instructions) {
+        val bytes = encoder.encodeInstruction(instruction)
+        val formatted = bytes.joinToString(", ") { byte -> "0x%02X".format(byte) }
+        println(formatted)
     }
 }
