@@ -46,7 +46,7 @@ class Interpreter(
             OpCodes.LOAD_CONST -> registers[inst.c] = inst.b
             OpCodes.READ_MEM -> registers[inst.c] = dataMemory[inst.b]
             OpCodes.WRITE_MEM -> dataMemory[registers[inst.b]] = registers[inst.c]
-            OpCodes.SHL -> throw UnsupportedOperationException("Команда shl реализуется на этапе 4")
+            OpCodes.SHL -> registers[inst.b] = registers[inst.b] shl registers[inst.c]
             else -> throw IllegalArgumentException("Неизвестный опкод: ${inst.a}")
         }
     }
